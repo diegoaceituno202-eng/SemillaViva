@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="cl.duoc.semillaviva.controller.MainController" spacing="12" prefWidth="1040" prefHeight="600">
+  <padding><Insets top="16" right="16" bottom="16" left="16"/></padding>
+  <Label text="SemillaViva — Banco comunitario de semillas y esquejes" style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+  <HBox spacing="16" VBox.vgrow="ALWAYS">
+    <VBox spacing="10" minWidth="300">
+      <GridPane hgap="10" vgap="6">
+        <columnConstraints><ColumnConstraints minWidth="115"/><ColumnConstraints/></columnConstraints>
+      <Label text="Tipo" GridPane.rowIndex="0"/>
+      <ComboBox fx:id="cbTipo" maxWidth="Infinity" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+      <Label text="Código" GridPane.rowIndex="1"/>
+      <TextField fx:id="txtCodigo" promptText="SB-012" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+      <Label text="Nombre común" GridPane.rowIndex="2"/>
+      <TextField fx:id="txtNombre" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+      <Label text="Especie" GridPane.rowIndex="3"/>
+      <TextField fx:id="txtEspecie" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+      <Label text="Cantidad" GridPane.rowIndex="4"/>
+      <TextField fx:id="txtCantidad" promptText="gramos o unidades" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+      <Label text="Temporada" GridPane.rowIndex="5"/>
+      <ComboBox fx:id="cbTemporada" maxWidth="Infinity" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+      <Label text="Rareza" GridPane.rowIndex="6"/>
+      <ComboBox fx:id="cbRareza" maxWidth="Infinity" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+      <Label text="Custodio" GridPane.rowIndex="7"/>
+      <ComboBox fx:id="cbCustodio" maxWidth="Infinity" GridPane.rowIndex="7" GridPane.columnIndex="1"/>
+      <Label text="Germinación (%)" GridPane.rowIndex="8"/>
+      <TextField fx:id="txtGerminacion" GridPane.rowIndex="8" GridPane.columnIndex="1"/>
+      <Label text="Estratificación" GridPane.rowIndex="9"/>
+      <CheckBox fx:id="chkEstratificacion" GridPane.rowIndex="9" GridPane.columnIndex="1"/>
+      <Label text="Largo (cm)" GridPane.rowIndex="10"/>
+      <TextField fx:id="txtLargo" GridPane.rowIndex="10" GridPane.columnIndex="1"/>
+      <Label text="Sustrato" GridPane.rowIndex="11"/>
+      <ComboBox fx:id="cbSustrato" maxWidth="Infinity" GridPane.rowIndex="11" GridPane.columnIndex="1"/>
+      </GridPane>
+      <HBox spacing="8">
+        <Button fx:id="btnRegistrar" text="Registrar" onAction="#onRegistrar"/>
+        <Button fx:id="btnCancelar" text="Cancelar edición" onAction="#onCancelar"/>
+      </HBox>
+    </VBox>
+    <VBox spacing="8" HBox.hgrow="ALWAYS">
+      <TableView fx:id="tabla" VBox.vgrow="ALWAYS"><columns>
+      <TableColumn fx:id="colCodigo" text="Código" prefWidth="65"/>
+      <TableColumn fx:id="colTipo" text="Tipo" prefWidth="65"/>
+      <TableColumn fx:id="colNombre" text="Nombre" prefWidth="90"/>
+      <TableColumn fx:id="colCantidad" text="Cantidad" prefWidth="70"/>
+      <TableColumn fx:id="colCustodio" text="Custodio" prefWidth="100"/>
+      <TableColumn fx:id="colPuntaje" text="Puntaje" prefWidth="65"/>
+      <TableColumn fx:id="colEstado" text="Estado" prefWidth="100"/>
+      <TableColumn fx:id="colVigente" text="Vigente" prefWidth="60"/>
+      </columns></TableView>
+      <HBox spacing="8">
+        <Button text="Editar" onAction="#onEditar"/>
+        <Button text="Eliminar" onAction="#onEliminar"/>
+        <Button text="Avanzar estado" onAction="#onAvanzar"/>
+        <Button text="Cerrar muestra" onAction="#onCerrar"/>
+      </HBox>
+    </VBox>
+  </HBox>
+  <Label fx:id="lblMensaje" maxWidth="Infinity" wrapText="true"/>
+</VBox>

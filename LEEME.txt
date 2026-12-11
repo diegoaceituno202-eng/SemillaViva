@@ -1,0 +1,12 @@
+SEMILLAVIVA - PROYECTO BASE
+Integrantes: Diego Aceituno, José Gutierrez
+
+Abrir en IntelliJ: File > Open > carpeta SemillaViva_Base (o su pom.xml). Requiere JDK 21.
+Ejecución: clase cl.duoc.semillaviva.Launcher (o mvn javafx:run).
+
+POR COMPLETAR (ver el documento Paso a Paso)
+  1. Ejecutar scripts/semillaviva_mysql.sql u _oracle.sql.
+  2. pom.xml: agregar el conector JDBC.
+  3. conexion/ConexionBD: URL, USUARIO y CLAVE.
+  4. dao/MuestraDAOImpl: crear la clase.
+  5. controller/MainController: asignar el DAO.
